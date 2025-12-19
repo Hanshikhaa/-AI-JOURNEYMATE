@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Recommender</title>
+    <style>
+        body {
+            background: url("{% static 'images/bghd.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: #c22081;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #ffcc00;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        select, button {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #008CBA;
+            color: rgb(66, 64, 64);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #005f73;
+        }
+
+        .place-card {
+            display: inline-block;
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px;
+            background: rgba(0,0,0,0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .place-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        a.back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #008CBA;
+            color: rgb(19, 19, 19);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        a.back-btn:hover {
+            background-color: #005f73;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Recommended Places</h1>
+
+    <!-- Interest Selection Form -->
+    <form method="post">
+        {% csrf_token %}
+        <label for="interest">Select Your Interest:</label>
+        <select name="interest" id="interest">
+            <option value="Nature" {% if selected_interest|default:'' == "Nature" %}selected{% endif %}>Nature</option>
+            <option value="Beach" {% if selected_interest|default:'' == "Beach" %}selected{% endif %}>Beach</option>
+            <option value="History" {% if selected_interest|default:'' == "History" %}selected{% endif %}>History</option>
+            <option value="Adventure" {% if selected_interest|default:'' == "Adventure" %}selected{% endif %}>Adventure</option>
+        </select>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <!-- Display Recommendations -->
+    {% if recommendations %}
+        {% for place in recommendations %}
+            <div class="place-card">
+                <h2>{{ place.name }}</h2>
+                <img src="{% static place.image %}" alt="{{ place.name }}">
+                <p>{{ place.description }}</p>
+                <p><strong>Best Time:</strong> {{ place.best_time_to_visit }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="margin-top:20px;">Select your interest above and click "Get Recommendations".</p>
+    {% endif %}
+
+    <a href="{% url 'homepage' %}" class="back-btn">Back to Home</a>
+</body>
+</html>

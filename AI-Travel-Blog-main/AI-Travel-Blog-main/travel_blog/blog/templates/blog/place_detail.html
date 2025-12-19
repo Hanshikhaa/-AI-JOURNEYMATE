@@ -1,0 +1,58 @@
+{% load static %}
+
+<h1>{{ place.name }}</h1>
+<img src="{% static place.image %}" alt="{{ place.name }}" width="500">
+<p>{{ place.description }}</p>
+<p><strong>Best Time to Visit:</strong> {{ place.best_time_to_visit }}</p>
+
+<div class="back-button">
+    <a href="{% url 'homepage' %}">Back to Home</a>
+</div>
+
+<style>
+    body {
+        background: url("{% static 'images/place_bg.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h1 {
+        color: #ffcc00;
+        text-shadow: 2px 2px 5px #000;
+        font-size: 50px;
+    }
+
+    p {
+        font-size: 18px;
+        background: rgba(0,0,0,0.5);
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 10px;
+        margin: 10px 0;
+    }
+
+    .back-button {
+        margin-top: 40px;
+        text-align: center; /* Center the button */
+    }
+
+    .back-button a {
+        display: inline-block;
+        padding: 15px 35px;
+        background-color: #ff5733;
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .back-button a:hover {
+        background-color: #c0392b;
+        transform: scale(1.05);
+    }
+</style>

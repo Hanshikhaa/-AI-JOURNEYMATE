@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            background: url("{% static 'images/bgre.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 40px;
+            color: #ffcc00;
+        }
+        form {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        label, input, select {
+            display: block;
+            margin: 10px auto;
+            font-size: 18px;
+        }
+        .btn {
+            background-color: #ff5733;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Register for a Trip</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <!-- Alert after successful registration -->
+    {% if messages %}
+        <script>
+            setTimeout(function(){
+                alert("Registration Successful!");
+            }, 100);
+        </script>
+    {% endif %}
+    <!-- Back to homepage button -->
+<a href="{% url 'homepage' %}" style="display:inline-block; padding:10px 20px; background-color:#008CBA; color:white; text-decoration:none; border-radius:5px;">Back to Home</a>
+</body>
+</html>
